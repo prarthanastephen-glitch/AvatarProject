@@ -1,0 +1,1051 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elemental Balance | The Four Nations</title>
+<style>
+#progressDialog {
+    background: #102638;
+    color: white;
+    border: 1px solid #355569;
+    border-radius: 20px;
+    padding: 25px;
+    width: min(600px, 85vw);
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+#progressDialog::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+}
+
+#closeProgress {
+    float: right;
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.progress-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.stat-card {
+    background: #19394b;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.stat-card h2 {
+    color: #bde7f3;
+    font-size: 32px;
+    margin: 5px;
+}
+
+.practice-record {
+    background: #19394b;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+}
+
+.privacy-note {
+    font-size: 12px;
+    color: #adc5d3;
+}
+
+#clearProgress {
+    background: transparent;
+    color: #ffaaaa;
+    border: 1px solid #ffaaaa;
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+@media (max-width: 500px) {
+    .progress-stats {
+        grid-template-columns: 1fr;
+    }
+}
+:root{--ink:#F4F5F2;--muted:#AABBC8;--panel:rgba(16,38,56,.94);--line:rgba(230,184,92,.28);--accent:#8BDCE0;--gold:#E6B85C}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#071725;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button{font:inherit;cursor:pointer}#scene{position:fixed;inset:0}canvas{display:block;outline:none}.shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(3,13,23,.48),transparent 28%,transparent 70%,rgba(3,13,23,.38))}.top{position:fixed;z-index:3;left:clamp(16px,3vw,42px);top:clamp(16px,3vw,34px);max-width:min(650px,70vw);pointer-events:none}.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#b7d0db;font-weight:700}.top h1{font-size:clamp(30px,4.2vw,54px);line-height:1.02;margin:10px 0 8px;font-weight:720;letter-spacing:-.04em}.top p{margin:0;color:#c0d0d9;font-size:14px}.panel{position:fixed;z-index:4;right:clamp(14px,2vw,30px);bottom:clamp(70px,10vh,92px);width:min(350px,calc(100vw - 28px));max-height:70vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 20px 60px #0005;backdrop-filter:blur(16px)}.panel .eyebrow{color:#9fc3d4}.panel h2{font-size:23px;line-height:1.15;margin:8px 0}.panel p{font-size:14px;line-height:1.55;color:#c8d5dd;margin:8px 0}.hint{font-size:12px;color:#9fb5c3;margin-top:12px;line-height:1.45}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.btn{border:1px solid #d4e6ed;background:#D9EDF2;color:#102537;border-radius:11px;padding:10px 13px;font-size:13px;font-weight:750}.btn.secondary{background:#1a3449;color:#e5f0f4;border-color:#6d8a9c}.btn.ghost{background:transparent;color:#d8e7ed;border-color:#627b8b}.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}.bottom-note{position:fixed;z-index:3;bottom:20px;left:50%;transform:translateX(-50%);background:#10283be8;border:1px solid var(--line);padding:10px 16px;border-radius:30px;color:#c6d7df;font-size:12px;white-space:nowrap;pointer-events:none}.region-label,.character-label{position:fixed;z-index:3;transform:translate(-50%,-50%);border:1px solid #d7eef277;background:#10283be8;color:#fff;border-radius:30px;padding:9px 13px;font-size:12px;font-weight:750;white-space:nowrap;backdrop-filter:blur(9px);box-shadow:0 6px 20px #0005}.region-label:hover,.character-label:hover{background:#31536a;transform:translate(-50%,-50%) scale(1.06)}.character-label{background:#213d50;border-color:#e5f4ed99}.modal-backdrop{position:fixed;inset:0;z-index:10;background:#020a12b8;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.open{display:flex}.modal{width:min(540px,100%);max-height:85vh;overflow:auto;background:#102638;border:1px solid #7292a566;border-radius:22px;padding:clamp(20px,4vw,30px);box-shadow:0 30px 90px #0009}.modal h2{font-size:26px;margin:8px 0}.modal p{color:#c8d7df;line-height:1.6;font-size:14px}.topic-list{display:grid;gap:8px;margin:18px 0}.topic{width:100%;text-align:left;padding:12px 14px;border:1px solid #7893a655;border-radius:12px;background:#183449;color:#edf5f7;font-weight:650}.topic:hover{background:#244b61}.quote{border-left:3px solid var(--accent);padding:12px 15px;background:#0b1d2c;border-radius:0 12px 12px 0;color:#e7f0f3;line-height:1.65;font-size:14px;margin:14px 0}.exercise{background:#18364a;border:1px solid #7996a344;border-radius:14px;padding:14px;margin-top:14px}.exercise strong{display:block;margin-bottom:6px}.small{font-size:12px!important;color:#a9c1ce!important}.close-x{float:right;background:transparent;border:1px solid #7893a655;color:#dceaf0;border-radius:9px;padding:6px 10px}.footer-note{font-size:11px;color:#9db2bf;line-height:1.5;margin-top:18px}.toast{position:fixed;z-index:12;left:50%;top:18px;transform:translate(-50%,-15px);opacity:0;transition:.25s;background:#D9EDF2;color:#102537;border-radius:30px;padding:10px 16px;font-size:13px;font-weight:700;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}@media(max-width:700px){.top{max-width:90vw}.top h1{font-size:34px}.panel{bottom:65px;right:12px;width:min(330px,calc(100vw - 24px));padding:16px}.bottom-note{font-size:10px;bottom:12px}.region-label,.character-label{font-size:10px;padding:7px 9px}}
+.modal label {
+    display: block;
+    margin-top: 16px;
+    margin-bottom: 7px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.modal select,
+.modal textarea {
+    width: 100%;
+    padding: 12px;
+    background: #183449;
+    color: #edf5f7;
+    border: 1px solid #7893a6;
+    border-radius: 10px;
+    font: inherit;
+}
+
+.modal button {
+    margin-top: 12px;
+}
+
+#recommendationResult {
+    margin-top: 20px;
+}
+
+#checkInModal {
+    z-index: 11;
+}
+#explorationProgress { width: 100%; height: 18px; accent-color: #8BDCE0; }
+#explorationText { color: #bde7f3; text-align: center; font-size: 14px; }
+#favoriteGuide { font-size: 22px; }
+#nextAdventure { color: #d5edf5; line-height: 1.6; }
+#progressDialog { max-width: calc(100vw - 32px); }
+
+/* Colorful, nation-themed recommendation card */
+.recommendation-card {
+    --guide-color: #35C9E6;
+    background: linear-gradient(145deg, #1c3c50, #102638 75%);
+    border: 1px solid var(--guide-color);
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 8px 28px #0004;
+}
+.recommendation-card .guide-name { color: var(--guide-color); font-size: 34px; margin: 10px 0; }
+.recommendation-card .eyebrow { color: var(--guide-color); }
+.recommendation-card .match-panel { padding: 16px; border: 1px solid #426173; border-radius: 14px; background: #102737; }
+.match-row { margin-top: 16px; }
+.match-label { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; color: #dceaf0; }
+.match-label strong { color: var(--bar-color); font-size: 18px; margin: 0; }
+.match-track { background: #345367; height: 10px; border-radius: 20px; margin-top: 8px; overflow: hidden; }
+.match-fill { height: 100%; background: var(--bar-color); border-radius: inherit; transform-origin: left; animation: fillMatch .65s ease-out both; }
+@keyframes fillMatch { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .match-fill { animation: none; } }
+.recommendation-card .session-note { display: flex; align-items: center; gap: 8px; margin-top: 18px; }
+.recommendation-card .session-note span { color: var(--guide-color); font-size: 20px; }
+.recommendation-card #visitGuideBtn { width: 100%; background: var(--guide-color); color: #071725; border: 0; padding: 13px; font-size: 15px; }
+
+
+/* Elemental elegance: unified midnight UI with local elemental accents. */
+[data-nation="water"] { --element-color: #35C9E6; }
+[data-nation="fire"]  { --element-color: #F07835; }
+[data-nation="earth"] { --element-color: #83B94B; }
+[data-nation="air"]   { --element-color: #F2D9B5; }
+.shade {
+    background: radial-gradient(ellipse at 50% 40%, #8BDCE00C, transparent 55%),
+        linear-gradient(180deg, #030d1770, transparent 28%, transparent 70%, #030d1770);
+}
+.eyebrow, .panel .eyebrow { color: var(--gold); }
+.top p, .panel p, .hint, .modal p { color: var(--muted); }
+.panel, .modal, #progressDialog { background: var(--panel); border-color: var(--line); }
+#progressDialog { background: #102638; color: var(--ink); }
+.btn { border-color: #E6B85C55; }
+.btn.secondary { background: #16384E; color: var(--ink); border-color: #E6B85C55; }
+.region-label, .character-label {
+    color: var(--element-color, var(--ink));
+    background: #102638ED;
+    border-color: #E6B85C99;
+    box-shadow: 0 0 18px color-mix(in srgb, var(--element-color, #8BDCE0) 25%, transparent), 0 6px 20px #0005;
+}
+.region-label:hover, .character-label:hover, .region-label:focus-visible, .character-label:focus-visible {
+    border-color: #E6B85C; background: #1C445E;
+    box-shadow: 0 0 22px #E6B85C55;
+}
+body[data-nation] .top h1, #dialogueModal[data-nation] h2 { color: var(--element-color); }
+body[data-nation] .panel, #dialogueModal[data-nation] .modal {
+    border-color: color-mix(in srgb, var(--element-color) 60%, #E6B85C);
+    box-shadow: 0 20px 60px #0006, 0 0 28px color-mix(in srgb, var(--element-color) 12%, transparent);
+}
+#dialogueModal[data-nation] .quote { border-left-color: var(--element-color); }
+#dialogueModal[data-nation] .topic:hover { border-color: var(--element-color); }
+#dialogueModal[data-nation] .btn { background: var(--element-color); color: #071725; }
+.recommendation-card {
+    background: linear-gradient(145deg, color-mix(in srgb, var(--guide-color) 17%, #102638), #102638 75%);
+    box-shadow: 0 8px 28px #0005, 0 0 24px color-mix(in srgb, var(--guide-color) 14%, transparent);
+}
+.recommendation-card .match-panel { background: #0C2030; border-color: #E6B85C44; }
+.recommendation-card .match-panel > strong { color: #E6B85C; }
+.match-fill { background: linear-gradient(90deg, color-mix(in srgb, var(--bar-color) 70%, #071725), var(--bar-color)); }
+.match-track { background: #294456; }
+.stat-card, .practice-record { background: #173449; border: 1px solid #E6B85C33; }
+.stat-card h2 { color: #8BDCE0; }
+#explorationProgress { accent-color: #E6B85C; }
+:focus-visible { outline: 2px solid #E6B85C; outline-offset: 3px; }
+
+/* Final edition: optional interaction modules and accessible navigation */
+[hidden]{display:none!important}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #F2D9B5;outline-offset:3px}button:disabled{opacity:.65;cursor:default}a{color:#A9EEF8} .world-nav,.nation-tiles,.achievement-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.nav-choice{background:#0b2131;border:1px solid var(--choice);color:var(--choice);padding:10px 7px;border-radius:10px;font-weight:700;font-size:12px}.nav-choice:hover{background:#203c4d}.mode-switch{display:flex;gap:8px;flex-wrap:wrap}.mode-switch [aria-pressed=true]{border-color:#E6B85C;box-shadow:0 0 0 1px #E6B85C}.inline-check{display:flex!important;align-items:flex-start;gap:8px;font-size:12px!important;line-height:1.4}.inline-check input{accent-color:#E6B85C;margin-top:2px}.text-button{background:none!important;border:0;color:#A9EEF8!important;text-decoration:underline;padding:4px!important;margin:0!important;font:inherit}.support-dialog{width:min(610px,92vw);max-height:85vh;overflow:auto;background:#102638;color:#F4F5F2;border:1px solid #E6B85C;border-radius:20px;padding:24px}.support-dialog::backdrop{background:#020a12c9}.support-dialog p{line-height:1.55;color:#d6e2e8}.nation-tile,.achievement-tile{background:#19394b;border:1px solid #426173;padding:12px;border-radius:12px;min-width:0}.nation-tile strong,.achievement-tile strong{display:block;margin:4px 0}.achievement-tile[data-earned=true]{border-color:#E6B85C}.achievement-tile[data-earned=false]{opacity:.8}.tile-caption{font-size:12px;color:#c2d1dc;line-height:1.4}.breathing-orb{width:135px;height:135px;display:grid;place-items:center;margin:22px auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff2dd,#d2a96e);color:#30251b;font-weight:800;transform:scale(.78);transition:transform 1s linear;box-shadow:0 0 40px #f2d9b53d}.breathing-orb.inhale{transform:scale(1.06);transition-duration:4s}.breathing-orb.exhale{transform:scale(.78);transition-duration:6s}.practice-controls{display:flex;gap:8px;flex-wrap:wrap}.practice-fields{display:grid;gap:8px;margin-top:12px}.practice-fields input[type=text]{width:100%;padding:10px;border-radius:8px;background:#0b2131;color:#F4F5F2;border:1px solid #64839a;font:inherit}.practice-fields label{margin:0!important}.practice-fields input[type=checkbox]{accent-color:#E6B85C}.analysis-notice{margin-top:12px;border:1px solid #E6B85C;border-radius:12px;padding:12px;background:#122b3b}.analysis-notice.alert{border-color:#F2D9B5;background:#3d2d29}.fallback-art{position:fixed;inset:0;display:grid;grid-template-columns:repeat(2,1fr);gap:20px;align-content:center;justify-items:center;padding:16vh 30vw 18vh 7vw;pointer-events:none;background:radial-gradient(ellipse at center,#14384b,#071725 65%)}.fallback-art span{display:grid;place-items:center;width:clamp(70px,14vw,150px);aspect-ratio:1;border:1px solid currentColor;border-radius:50%;font-size:clamp(36px,7vw,84px);opacity:.55;box-shadow:0 0 45px currentColor}.fallback-art span:nth-child(1){color:#35C9E6}.fallback-art span:nth-child(2){color:#F07835}.fallback-art span:nth-child(3){color:#83B94B}.fallback-art span:nth-child(4){color:#F2D9B5}#scene.ready+.fallback-art{display:none} .panel{max-height:64vh}.top{max-width:min(650px,65vw)}
+@media(max-width:700px){.top{top:12px;max-width:94vw}.top h1{font-size:27px}.top p{font-size:12px}.panel{bottom:12px;left:12px;right:12px;width:auto;max-height:43vh;padding:12px}.bottom-note{display:none}.panel h2{font-size:18px}.panel p{font-size:12px}.world-nav{grid-template-columns:repeat(2,1fr);margin:6px 0}.panel .hint{display:none}.fallback-art{padding:12vh 8vw 45vh}.actions{margin-top:8px}.modal{max-height:90dvh}.progress-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat-card h2{font-size:24px}.region-label,.character-label{font-size:11px}.modal label{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.fallback-art span svg {
+    width: 65%;
+    height: 65%;
+    filter: drop-shadow(0 0 8px currentColor);
+}
+
+.fallback-art span {
+    opacity: 0.95;
+    border: 2px solid currentColor;
+    background: rgba(7, 23, 37, 0.65);
+}
+</style>
+</head>
+<body>
+
+<dialog id="progressDialog">
+
+    <button id="closeProgress">✕</button>
+
+    <h2>My Wellness Journey</h2>
+    <p>Small steps toward emotional balance.</p>
+
+    <div class="progress-stats">
+
+        <div class="stat-card">
+            <h2 id="totalPractices">0</h2>
+            <p>Practices Completed</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="totalGuides">0</h2>
+            <p>Guides Practiced With</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="activeDays">0</h2>
+            <p>Active Days</p>
+        </div>
+
+    </div>
+
+    <h3>Your Journey Insights</h3>
+    <div class="progress-stats">
+        <div class="stat-card"><h2 id="currentStreak">0</h2><p>Day Streak</p></div>
+        <div class="stat-card"><h2 id="favoriteGuide">—</h2><p>Most Used Guide</p></div>
+        <div class="stat-card"><h2 id="nationsExplored">0/4</h2><p>Nations Practiced In</p></div>
+    </div>
+    <h3>World Exploration</h3>
+    <progress id="explorationProgress" value="0" max="4" aria-label="Nations practiced in"></progress>
+    <p id="explorationText">0% explored</p>
+    <p class="small">A nation counts when you save a completed practice with one of its guides. Streaks are optional activity statistics, not measures of wellness.</p>
+    <div class="exercise"><strong>Suggested Next Adventure</strong><p id="nextAdventure"></p></div>
+    <div id="nationTiles" class="nation-tiles"></div>
+    <h3>Optional milestones</h3><div id="achievementTiles" class="achievement-tiles"></div><p class="small">Milestones celebrate participation only. No deadlines, penalties or health ratings.</p>
+    <h3>Recent Practices</h3>
+
+    <div id="practiceHistory"></div>
+
+    <p class="privacy-note">
+        Your progress is stored locally on this device.
+    </p>
+
+    <button id="clearProgress">Clear My Data</button>
+
+</dialog>
+<dialog id="supportDialog" aria-labelledby="supportTitle" class="support-dialog">
+  <button class="close-x" id="closeSupport">Close ✕</button>
+  <div class="eyebrow">Real people, real support</div><h2 id="supportTitle">You can reach out for support</h2>
+  <p>This student wellness prototype offers general education, not diagnosis, therapy, emergency monitoring or professional advice. You can skip any activity.</p>
+  <div class="exercise"><strong>Immediate help</strong><p>If you might hurt yourself or someone else, or are in immediate danger, seek help from a trusted adult nearby and call emergency services (911 in the US).</p><p>In the United States, call or text <a href="tel:988">988</a> or visit <a href="https://988lifeline.org/" target="_blank" rel="noopener noreferrer">988 Lifeline</a> for crisis support. Outside the US, use your local emergency or crisis service.</p></div>
+  <div class="exercise"><strong>Everyday support</strong><p>Consider a parent, trusted adult, school counselor, teacher, or licensed health professional.</p><p><a href="https://www.nimh.nih.gov/health/topics/caring-for-your-mental-health" target="_blank" rel="noopener noreferrer">NIMH: Caring for Your Mental Health</a></p></div>
+  <div class="exercise"><strong>Privacy</strong><p>Practice history is saved only when you opt in. It contains character, topic and completion date. Free text and planner entries are not saved. You can clear your practice history in My Journey. Local browser storage is not encrypted and may be accessible to other people using the same browser profile. External resources open outside this app.</p></div>
+  <p class="small">Unofficial student fan project inspired by Avatar: The Last Airbender. Not affiliated with its rights holders.</p>
+</dialog>
+<script>
+function readPractices() {
+    try {
+        const records = JSON.parse(localStorage.getItem("completedPractices") || "[]");
+        return Array.isArray(records) ? records.filter(p => p &&
+            typeof p.character === "string" && typeof p.topic === "string" &&
+            typeof p.completedAt === "string" && Number.isFinite(Date.parse(p.completedAt))) : [];
+    } catch (error) {
+        return [];
+    }
+}
+
+function renderProgress() {
+    const practices = readPractices();
+
+    // Total completed practices
+    document.getElementById("totalPractices").textContent =
+        practices.length;
+
+    // Count unique characters
+    const guides = new Set(
+        practices.map(p => p.character)
+    );
+
+    document.getElementById("totalGuides").textContent =
+        guides.size;
+
+    // Count unique active days
+    const days = new Set(
+        practices.map(p =>
+            new Date(p.completedAt).toLocaleDateString()
+        )
+    );
+
+    document.getElementById("activeDays").textContent =
+        days.size;
+
+    // Streak: consecutive local calendar days, ending today or yesterday.
+    let streak = 0;
+    const checkDate = new Date();
+    if (!days.has(checkDate.toLocaleDateString())) checkDate.setDate(checkDate.getDate() - 1);
+    while (days.has(checkDate.toLocaleDateString())) {
+        streak++;
+        checkDate.setDate(checkDate.getDate() - 1);
+    }
+    document.getElementById("currentStreak").textContent = streak;
+
+    const guideCounts = new Map();
+    practices.forEach(p => guideCounts.set(p.character, (guideCounts.get(p.character) || 0) + 1));
+    const favorites = [...guideCounts.entries()].sort((a, b) => b[1] - a[1]);
+    document.getElementById("favoriteGuide").textContent = favorites.length ? favorites[0][0] : "—";
+
+    const nationMap = new Map(Object.entries({
+        Katara: "Water Tribes", Sokka: "Water Tribes", Zuko: "Fire Nation", Iroh: "Fire Nation",
+        Toph: "Earth Kingdom", "King Bumi": "Earth Kingdom", Aang: "Air Temples", "Monk Gyatso": "Air Temples"
+    }));
+    const explored = new Set(practices.map(p => nationMap.get(p.character)).filter(Boolean));
+    const allNations = ["Water Tribes", "Fire Nation", "Earth Kingdom", "Air Temples"];
+    const next = allNations.find(n => !explored.has(n));
+    document.getElementById("nationsExplored").textContent = explored.size + "/4";
+    document.getElementById("explorationProgress").value = explored.size;
+    document.getElementById("explorationText").textContent = (explored.size * 25) + "% explored";
+    document.getElementById("nextAdventure").textContent = next
+        ? "Consider visiting the " + next + " to discover new wellness practices."
+        : "You have practiced in all four nations! Revisit any guide whenever you like.";
+
+    renderMilestones(practices, explored, guides);
+    // Display practice history
+    const history = document.getElementById("practiceHistory");
+
+    history.replaceChildren();
+
+    if (practices.length === 0) {
+        history.textContent = "No practices completed yet.";
+        return;
+    }
+
+    practices.slice().reverse().forEach(practice => {
+
+        const card = document.createElement("div");
+        card.className = "practice-record";
+
+        const character = document.createElement("strong");
+        character.textContent = practice.character;
+
+        const topic = document.createElement("p");
+        topic.textContent = practice.topic;
+
+        const date = document.createElement("small");
+        date.textContent =
+            "✓ Completed on " +
+            new Date(practice.completedAt).toLocaleString();
+
+        card.append(character, topic, date);
+        history.appendChild(card);
+    });
+}
+
+// Close dashboard
+document.getElementById("closeProgress").onclick = () => {
+    document.getElementById("progressDialog").close();
+};
+
+// Delete saved data
+document.getElementById("clearProgress").onclick = () => {
+
+    if (confirm("Delete all your saved practice history?")) {
+        try { localStorage.removeItem("completedPractices"); renderProgress(); } catch { alert("Could not clear browser storage. Use your browser site-data settings."); }
+    }
+};
+</script>
+<div id="scene" aria-label="Interactive three-dimensional world"></div><div class="fallback-art" aria-hidden="true">
+
+    <!-- Water Symbol -->
+    <span>
+        <svg viewBox="0 0 74 74" fill="none"
+             stroke="currentColor" stroke-width="3.5"
+             stroke-linecap="round" stroke-linejoin="round">
+
+            <path d="M8 45 Q17 24 34 29 Q47 34 39 44
+                     Q32 51 26 43 Q22 35 31 35"/>
+
+            <path d="M8 53 Q23 46 36 54 T65 51"/>
+            <path d="M8 61 Q23 54 36 62 T65 59"/>
+
+        </svg>
+    </span>
+
+    <!-- Fire Symbol -->
+    <span>
+        <svg viewBox="0 0 74 74" fill="none"
+             stroke="currentColor" stroke-width="3.5"
+             stroke-linecap="round" stroke-linejoin="round">
+
+            <path d="M36 7 C52 29 30 29 48 42
+                     C56 34 57 28 56 22
+                     C75 48 57 66 37 66
+                     C11 66 5 44 20 27
+                     C18 43 29 43 28 30
+                     Q25 18 36 7Z"/>
+
+            <path d="M36 39 Q52 58 37 60
+                     Q23 58 36 39Z"/>
+
+        </svg>
+    </span>
+
+    <!-- Earth Symbol -->
+    <span>
+        <svg viewBox="0 0 74 74" fill="none"
+             stroke="currentColor" stroke-width="3.5"
+             stroke-linecap="round" stroke-linejoin="round">
+
+            <path d="M7 30 L22 13 L37 30 L52 13 L67 30"/>
+            <path d="M10 36 H64 V65 H10 Z"/>
+            <path d="M20 46 H53 V56 H32 V51 H44"/>
+
+        </svg>
+    </span>
+
+    <!-- Air Symbol -->
+    <span>
+        <svg viewBox="0 0 74 74" fill="none"
+             stroke="currentColor" stroke-width="3.5"
+             stroke-linecap="round" stroke-linejoin="round">
+
+            <path d="M37 36 C12 37 13 10 32 10
+                     C50 10 50 29 37 29
+                     Q27 29 30 21"/>
+
+            <path d="M37 36 C50 15 74 30 64 47
+                     C55 62 39 51 45 40
+                     Q50 32 56 39"/>
+
+            <path d="M37 36 C49 58 24 73 14 55
+                     C5 39 23 30 30 41
+                     Q35 50 25 52"/>
+
+        </svg>
+    </span>
+
+</div><div class="shade"></div>
+<header class="top"><div class="eyebrow">Mental Health Awareness</div><h1 id="heading">Elemental Balance</h1><p id="subheading">Choose a nation to explore. Rotate the world to look around.</p></header>
+<aside class="panel" aria-live="polite"><div class="eyebrow" id="panelTag">World map</div><h2 id="panelTitle">Welcome, traveler.</h2><p id="panelText">Four nations, four different paths toward balance. Choose a region and meet its guides.</p><div id="worldNavigation" class="world-nav" aria-label="Kingdom and guide navigation"></div><p id="sceneStatus" class="small" role="status">Loading 3D world… You can use the guide menu now.</p><div class="hint" id="panelHint">Drag left or right to rotate the world. Select a nation to enter.</div><div class="actions"><button class="btn" id="backBtn" style="display:none">← World map</button><button class="btn secondary" id="resetView">Reset view</button><button class="btn" id="checkInBtn">
+    Find My Guide
+</button>
+
+<button class="btn secondary" id="dashboardBtn">
+    My Journey
+</button><button class="btn secondary" id="supportBtn">Support &amp; safety</button><button class="btn ghost" id="audioBtn" aria-pressed="false">Ambient sound: Off</button></div></aside>
+<div class="bottom-note" id="bottomNote">Drag horizontally to rotate · Select a nation · No walking or zooming</div>
+<div class="modal-backdrop" id="dialogueModal" role="dialog" aria-modal="true" aria-labelledby="dialogueTitle"><div class="modal"><button class="close-x" id="closeModal">Close ✕</button><div class="eyebrow" id="dialogueEyebrow">Character guide</div><h2 id="dialogueTitle">Katara</h2><p id="dialogueIntro"></p><div class="topic-list" id="topicList"></div><div id="adviceArea"></div><div class="footer-note">This experience offers general wellness education and reflection, not diagnosis or therapy. <button class="text-button" data-support>Find human support</button></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite">Saved for this visit</div>
+<div class="modal-backdrop" id="checkInModal" role="dialog" aria-modal="true" aria-labelledby="checkInTitle">
+    <div class="modal">
+
+        <button class="close-x" id="closeCheckIn">
+            Close ✕
+        </button>
+
+        <div class="eyebrow">Wellness Check-in</div>
+
+        <h2 id="checkInTitle">Find Your Balance</h2>
+
+        <p>Let us help you find a suitable guide.</p>
+
+        <div class="mode-switch" role="group" aria-label="Check-in mode">
+          <button class="btn" id="manualMode" aria-pressed="true">Quick check-in</button>
+          <button class="btn secondary" id="textMode" aria-pressed="false">Express yourself · AI</button>
+        </div>
+        <section id="textCheckIn" hidden>
+          <label for="feelingText">What is on your mind?</label>
+          <textarea id="feelingText" rows="4" maxlength="800" placeholder="For example: I have three exams tomorrow and I don't know where to start."></textarea>
+          <p class="small">Optional, experimental text classifier trained on synthetic examples. Your words are processed here, not saved or sent to a server. You can correct its suggestions.</p>
+          <button class="btn secondary" id="analyzeText">Analyze my words</button>
+          <div id="analysisResult" role="status" aria-live="polite"></div>
+        </section>
+        <label for="mood">How are you feeling?</label>
+
+        <select id="mood">
+            <option value="overwhelmed">Overwhelmed</option>
+            <option value="anxious">Anxious</option>
+            <option value="angry">Angry</option>
+            <option value="unmotivated">Unmotivated</option>
+            <option value="confidence">Lacking confidence</option>
+            <option value="disconnected">Disconnected</option>
+        </select>
+
+        <label for="concern">What is your main concern?</label>
+
+        <select id="concern">
+            <option value="school">School workload</option>
+            <option value="relationships">Relationships</option>
+            <option value="expectations">Personal expectations</option>
+            <option value="uncertainty">Uncertainty</option>
+            <option value="stress">General stress</option>
+        </select>
+
+        <label for="energy">Energy level</label>
+
+        <select id="energy">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+        </select>
+        <label>
+            <input type="checkbox" id="trackingConsent">
+            Save my completed practices on this device and use my saved history for recommendations
+        </label>
+        <button class="btn" id="recommendBtn">
+            Find My Guide
+        </button>
+
+        <div id="recommendationResult" aria-live="polite"></div>
+
+        <p class="small">
+            For general wellness education only.
+            This is not a medical assessment. <button class="text-button" data-support>Find human support</button>
+        </p>
+
+    </div>
+</div>
+<script>
+function renderMilestones(practices, explored, guides){
+ const colors={'Water Tribes':'#35C9E6','Fire Nation':'#F07835','Earth Kingdom':'#83B94B','Air Temples':'#F2D9B5'};
+ const nations=document.getElementById('nationTiles');nations.replaceChildren();
+ for(const [name,color] of Object.entries(colors)){
+  const tile=document.createElement('div');tile.className='nation-tile';tile.style.borderColor=explored.has(name)?color:'#426173';
+  const title=document.createElement('strong');title.textContent=name;title.style.color=color;
+  const status=document.createElement('div');status.className='tile-caption';status.textContent=explored.has(name)?'✓ Practice completed':'Available to explore';tile.append(title,status);nations.append(tile);
+ }
+ const badges=[['First Step','Save your first practice',practices.length>=1],['Explorer','Practice in two nations',explored.size>=2],['Four Elements','Practice in all four nations',explored.size===4],['Many Perspectives','Practice with four guides',guides.size>=4]];
+ const target=document.getElementById('achievementTiles');target.replaceChildren();
+ for(const [name,condition,earned] of badges){const tile=document.createElement('div');tile.className='achievement-tile';tile.dataset.earned=earned;const title=document.createElement('strong');title.textContent=(earned?'✦ ':'◇ ')+name;const desc=document.createElement('div');desc.className='tile-caption';desc.textContent=earned?'Milestone reached':condition;tile.append(title,desc);target.append(tile);}
+}
+
+</script>
+<script type="module">
+const $=s=>document.querySelector(s);
+const regions=[
+{id:'water',name:'Water Tribes',color:'#35C9E6',accent:'#A9EEF8',pos:[-7,0,0],desc:'A place to practice emotional awareness, adaptability, and caring for yourself while caring for others.',theme:'Emotional awareness & self-compassion',chars:['Katara','Sokka']},
+{id:'fire',name:'Fire Nation',color:'#F07835',accent:'#FFC08E',pos:[0,0,-7],desc:'A place to explore identity, frustration, motivation, and the balance between action and rest.',theme:'Identity, anger & balance',chars:['Zuko','Iroh']},
+{id:'earth',name:'Earth Kingdom',color:'#83B94B',accent:'#D8F0A9',pos:[7,0,0],desc:'A place to build confidence, boundaries, resilience, and steady grounding when life feels uncertain.',theme:'Grounding & resilience',chars:['Toph','King Bumi']},
+{id:'air',name:'Air Temples',color:'#F2D9B5',accent:'#FFF2DD',pos:[0,0,7],desc:'A place to slow down, notice the present, practice compassion, and make room for changing thoughts.',theme:'Mindfulness & perspective',chars:['Aang','Monk Gyatso']}
+];
+let currentRegion=null;
+let world3D=null;
+async function initialize3D(){
+ try {
+ const THREE=await import('https://esm.sh/three@0.160.0');
+ const {OrbitControls}=await import('https://esm.sh/three@0.160.0/examples/jsm/controls/OrbitControls.js');
+const sceneRoot=$('#scene');
+const scene=new THREE.Scene();scene.background=new THREE.Color('#071725');scene.fog=new THREE.Fog('#071725',38,95);
+const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,150);camera.position.set(0,19,27);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;sceneRoot.appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableZoom=false;controls.enablePan=false;controls.enableDamping=!matchMedia("(prefers-reduced-motion: reduce)").matches;controls.dampingFactor=.055;controls.minPolarAngle=Math.PI/3.1;controls.maxPolarAngle=Math.PI/3.1;controls.target.set(0,0,0);controls.rotateSpeed=.48;
+scene.add(new THREE.HemisphereLight(0xcce8ff,0x273c35,2.1));const keyLight=new THREE.DirectionalLight(0xffe7c5,2.5);keyLight.position.set(-9,17,11);scene.add(keyLight);const fillLight=new THREE.PointLight(0x5c9db8,1.2,55);fillLight.position.set(8,8,-10);scene.add(fillLight);
+// Stars
+const starPositions=[];for(let i=0;i<650;i++)starPositions.push((Math.random()-.5)*100,Math.random()*45+4,(Math.random()-.5)*100);const starGeo=new THREE.BufferGeometry();starGeo.setAttribute('position',new THREE.Float32BufferAttribute(starPositions,3));scene.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xc5e4f2,size:.085,transparent:true,opacity:.8})));
+const mat=(color,roughness=.86,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+const overview=new THREE.Group();scene.add(overview);const platform=new THREE.Mesh(new THREE.CylinderGeometry(13.2,13.8,1.25,96),mat('#10394B',.72,.12));platform.position.y=-1.65;overview.add(platform);const rim=new THREE.Mesh(new THREE.TorusGeometry(13,.075,10,120),new THREE.MeshBasicMaterial({color:'#8BDCE0'}));rim.rotation.x=Math.PI/2;rim.position.y=-1;overview.add(rim);
+const regionGroups=[],regionLabelEntries=[];
+// All scenery is built procedurally: no extra model downloads or image assets.
+function kingdomScenery(root,r,mini=false){
+ const palette={
+  water:{ground:'#8CCBDB',cliff:'#326780',road:'#D3E9EC',wall:'#CDEBF3',roof:'#207B9F',trim:'#F5F8F4',door:'#163F58'},
+  fire:{ground:'#68443A',cliff:'#422B2A',road:'#B98561',wall:'#A83F29',roof:'#492B2B',trim:'#E6B85C',door:'#482622'},
+  earth:{ground:'#738D4A',cliff:'#454F34',road:'#C5B68C',wall:'#C1A875',roof:'#386B42',trim:'#E6CB87',door:'#493E2B'},
+  air:{ground:'#C5AB88',cliff:'#776B65',road:'#F1DFC4',wall:'#F2D9B5',roof:'#B87840',trim:'#FFE8BE',door:'#80543D'}
+ }[r.id];
+ const cache=new Map();
+ const material=c=>{if(!cache.has(c))cache.set(c,mat(c,.82));return cache.get(c)};
+ function mesh(geo,c,x,y,z,parent=root){const m=new THREE.Mesh(geo,material(c));m.position.set(x,y,z);parent.add(m);return m;}
+ const box=(w,h,d,c,x,y,z,p=root)=>mesh(new THREE.BoxGeometry(w,h,d),c,x,y,z,p);
+ const cyl=(a,b,h,c,x,y,z,n=12,p=root)=>mesh(new THREE.CylinderGeometry(a,b,h,n),c,x,y,z,p);
+ const ball=(a,c,x,y,z,sx=1,sy=1,sz=1,p=root)=>{const m=mesh(new THREE.IcosahedronGeometry(a,1),c,x,y,z,p);m.scale.set(sx,sy,sz);return m;};
+ function line(x1,z1,x2,z2,w,h,c,y=.02){const dx=x2-x1,dz=z2-z1;const m=box(w,h,Math.hypot(dx,dz),c,(x1+x2)/2,y,(z1+z2)/2);m.rotation.y=Math.atan2(dx,dz);return m;}
+ function group(x,y,z,angle=0){const p=new THREE.Group();p.position.set(x,y,z);p.rotation.y=angle;root.add(p);return p;}
+ // Stepped, upturned eaves, built from a custom rectangular-ring mesh.
+ function roof(p,w,d,y,h,c){
+  const verts=[],idx=[];
+  const rings=[[1,0],[.80,.13],[.54,.56],[.16,1]];
+  rings.forEach(([s,t],j)=>{for(const [x,z] of [[-1,-1],[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0]]){
+    const corner=x!==0&&z!==0;verts.push(x*w*s/2,y+h*t+(corner?h*.13*(1-t):0),z*d*s/2);
+  }});
+  for(let j=0;j<rings.length-1;j++)for(let i=0;i<8;i++){const a=j*8+i,b=j*8+(i+1)%8,c1=a+8,d1=b+8;idx.push(a,c1,b,b,c1,d1);}
+  for(let i=1;i<7;i++)idx.push(24,24+i+1,24+i);
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));geo.setIndex(idx);geo.computeVertexNormals();
+  const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:c,roughness:.68,side:THREE.DoubleSide}));p.add(m);
+  box(w*.98,.10,d*.98,palette.trim,0,y-.045,0,p);
+  box(w*.20,.12,d*.20,palette.trim,0,y+h,0,p);
+ }
+ function pagoda(x,z,s=1,levels=2,y=0,angle=0){
+  const p=group(x,y,z,angle);p.scale.setScalar(s);
+  box(3.8,.24,3.1,palette.road,0,.12,0,p);
+  box(3.2,.24,2.65,palette.trim,0,.32,0,p);
+  for(let i=0;i<levels;i++){
+   const q=1-i*.20,b=.44+i*1.60,w=2.8*q,d=2.25*q,h=1.16;
+   box(w,h,d,palette.wall,0,b+h/2,0,p);
+   for(const a of [-1,1])for(const k of [-1,1])box(.16*q,h+.06,.16*q,palette.door,a*w*.46,b+h/2,k*d*.46,p);
+   box(.58*q,.86,.055,palette.door,0,b+.43,d/2+.035,p);
+   for(const a of [-1,1]){box(.46*q,.48,.055,palette.trim,a*w*.30,b+.68,d/2+.04,p);box(.07,.49,.065,palette.door,a*w*.30,b+.68,d/2+.075,p);}
+   roof(p,w*1.32,d*1.40,b+h,.54,palette.roof);
+  }
+  const top=.44+(levels-1)*1.60+1.70;
+  cyl(.025,.13,.50,palette.trim,0,top+.26,0,8,p);
+  ball(.12,palette.trim,0,top+.57,0,1,1,1,p);
+  return p;
+ }
+ function gate(x,z,s=1,angle=0){const p=group(x,0,z,angle);p.scale.setScalar(s);for(const a of [-1,1]){box(.44,2.1,.64,palette.wall,a*1.15,1.05,0,p);box(.58,.22,.78,palette.trim,a*1.15,.15,0,p);}box(2.78,.40,.80,palette.wall,0,2.08,0,p);roof(p,3.25,1.45,2.28,.64,palette.roof);box(.75,.28,.10,palette.trim,0,2.12,.46,p);}
+ function wall(x1,z1,x2,z2,h=1.25){line(x1,z1,x2,z2,.58,h,palette.wall,h/2);line(x1,z1,x2,z2,.78,.18,palette.trim,h+.04);const count=Math.ceil(Math.hypot(x2-x1,z2-z1)/.9);for(let i=0;i<=count;i++){const t=i/count;box(.44,.28,.44,palette.wall,x1+(x2-x1)*t,h+.25,z1+(z2-z1)*t);}}
+ function mountain(x,z,h,w,c){const m=mesh(new THREE.ConeGeometry(w,h,6),c,x,h*.43,z);m.rotation.y=(x+z)*.29;return m;}
+ function tree(x,z,s=1){cyl(.10*s,.18*s,1.0*s,'#594735',x,.50*s,z,7);for(let j=0;j<3;j++)cyl(0,(.65-j*.13)*s,1.1*s,j===1?'#487B4A':'#315F3C',x,(1+j*.50)*s,z,8);}
+ function lamp(x,z){cyl(.07,.11,.84,palette.door,x,.42,z,8);box(.32,.36,.32,'#E6B85C',x,1.0,z);box(.43,.10,.43,palette.door,x,1.23,z);}
+ function iceHouse(x,z,s=1,angle=0){const p=group(x,0,z,angle);p.scale.setScalar(s);const dome=mesh(new THREE.SphereGeometry(1,20,12,0,Math.PI*2,0,Math.PI/2),palette.wall,0,.06,0,p);dome.scale.set(1.30,1.45,1.12);box(.72,.83,.55,palette.roof,0,.42,1.0,p);box(.46,.66,.10,palette.door,0,.33,1.30,p);for(let i=1;i<=2;i++){const y=i*.40,rad=Math.sqrt(1-(y/1.45)**2);const m=mesh(new THREE.TorusGeometry(rad,.018,5,32),palette.trim,0,y+.06,0,p);m.rotation.x=Math.PI/2;m.scale.set(1.30,1.12,1);}}
+ // Layered rocky terrain with irregular cliffs, instead of identical smooth cylinders.
+ cyl(10.6,9.7,.72,palette.ground,0,-.36,0,48);
+ cyl(9.7,8.2,1.25,palette.cliff,0,-1.30,0,22);
+ for(let i=0;i<16;i++){const a=i*2*Math.PI/16;ball(1.2+(i%3)*.23,palette.cliff,Math.cos(a)*9.3,-.62,Math.sin(a)*9.3,1.1,.9,1.25);}
+ // Main avenue and gathering plaza remain clear for the two interactive guides.
+ line(0,8.1,0,-4.4,1.65,.07,palette.road,.04);
+ cyl(3.3,3.3,.13,palette.road,0,.075,2.2,32);
+ for(const x of [-2.6,2.6])for(const z of [5.0,-.5])lamp(x,z);
+ if(r.id==='water'){
+  // An ice citadel, defensive walls and a village beside frozen canals.
+  for(const x of [-5.9,5.9]){line(x,6.0,x,-5.8,1.8,.04,'#249CBD',.08);for(const z of [-3.2,3.7])box(2.8,.24,.9,palette.trim,x,.20,z);}
+  wall(-7,-4,-7,4,1.25);wall(7,-4,7,4,1.25);wall(-7,-4,-3,-7,1.5);wall(7,-4,3,-7,1.5);
+  for(const x of [-5.6,5.6]){cyl(.92,1.20,2.7,palette.wall,x,1.35,-4.8,8);cyl(0,1.1,1.5,'#73DCEC',x,3.35,-4.8,8);}
+  pagoda(0,-5.3,1.55,2,.14);gate(0,7.2,.9);
+  for(const [x,z,a] of [[-4,-2,.35],[4,-2,-.35],[-7,2,.6],[7,2,-.6],[-4.4,5.4,0],[4.4,5.4,0]])iceHouse(x,z,.8,a);
+  for(let i=0;i<9;i++){const x=(i-4)*1.6;mountain(x,-8.0,1.4+(i%4)*.6,.8,'#B8EFF7');}
+ }else if(r.id==='fire'){
+  // A volcanic fortress with a layered palace, fortified gate, and lava streams.
+  mountain(-6.8,-5.8,6.2,2.9,'#553230');mountain(6.9,-5.7,5.2,2.6,'#553230');
+  for(const x of [-7.5,7.5]){const lava=line(x,4.8,x*.72,-4.9,.58,.065,'#F07835',.09);lava.material=new THREE.MeshBasicMaterial({color:'#FF8535',toneMapped:false});}
+  wall(-6.8,-4,-6.8,4,1.35);wall(6.8,-4,6.8,4,1.35);wall(-6.8,4,-2.1,6.7,1.35);wall(6.8,4,2.1,6.7,1.35);
+  gate(0,6.7,1.0);pagoda(0,-5.1,1.65,3,.16);
+  for(const x of [-4.7,4.7]){pagoda(x,-1.8,.86,2,0,x<0?.25:-.25);pagoda(x,4.0,.68,1,0,x<0?.25:-.25);}
+ }else if(r.id==='earth'){
+  // Walled jade city with a central royal compound, garden courtyards and hills.
+  for(const x of [-7.8,7.8])for(const z of [-5.8,-2])mountain(x,z,2.8+(Math.abs(z)%2),2.0,'#526E3A');
+  wall(-7,-5,-7,4.7,1.5);wall(7,-5,7,4.7,1.5);wall(-7,4.7,-1.8,7.0,1.5);wall(7,4.7,1.8,7.0,1.5);wall(-7,-5,-3,-7,1.5);wall(7,-5,3,-7,1.5);
+  gate(0,7.0,1.0);pagoda(0,-5.1,1.55,3,.14);
+  for(const x of [-5.0,5.0]){pagoda(x,-2.1,.83,2);pagoda(x,4.1,.70,1);for(const z of [-6.3,.6,2.4])tree(x*1.35,z,.85);}
+  for(const x of [-2.9,2.9]){cyl(.70,.80,.22,'#D4CA9B',x,.16,-1.7,10);cyl(.59,.59,.04,'#63AFAA',x,.30,-1.7,20);}
+ }else{
+  // Ivory mountain monastery: terraced towers, bridges, and cloud banks.
+  for(const x of [-6.1,6.1]){mountain(x,-5.0,4.1,2.75,'#8F8073');cyl(2.25,2.7,.65,palette.road,x,2.05,-5.0,12);pagoda(x,-5.0,.90,2,2.38);}
+  cyl(3.0,3.5,1.35,palette.cliff,0,.67,-5.0,12);cyl(3.0,3.0,.22,palette.road,0,1.40,-5.0,24);pagoda(0,-5.0,1.45,3,1.51);
+  for(const x of [-1,1]){const bridge=box(3.4,.30,1.15,palette.road,x*3.7,1.82,-5.0);bridge.rotation.z=x*.18;}
+  for(let i=0;i<5;i++)box(2.15,.16+i*.22,.48,palette.road,0,(.16+i*.22)/2,-2.1-i*.43);
+  for(const x of [-5,5]){pagoda(x,1.2,.76,2);pagoda(x,5.2,.62,1);}
+  gate(0,7.1,.83);
+  for(let i=0;i<11;i++){const a=i*Math.PI*2/11;const x=Math.cos(a)*9.7,z=Math.sin(a)*9.7;for(let j=0;j<3;j++)ball(.85,'#FFF2DD',x+(j-1)*.65,-.45+(j%2)*.14,z,1.4,.55,.9);}
+ }
+}
+function makeIsland(r){
+ const g=new THREE.Group();g.position.set(...r.pos);overview.add(g);
+ const model=new THREE.Group();model.scale.setScalar(.33);g.add(model);kingdomScenery(model,r,true);
+ const halo=new THREE.Mesh(new THREE.RingGeometry(3.5,3.78,64),new THREE.MeshBasicMaterial({color:r.color,transparent:true,opacity:.65,side:THREE.DoubleSide,toneMapped:false}));halo.rotation.x=-Math.PI/2;halo.position.y=-.97;g.add(halo);
+ const glowCanvas=document.createElement('canvas');glowCanvas.width=128;glowCanvas.height=128;
+ const gc=glowCanvas.getContext('2d');const gradient=gc.createRadialGradient(64,64,8,64,64,64);gradient.addColorStop(0,r.color+'88');gradient.addColorStop(.45,r.color+'55');gradient.addColorStop(1,r.color+'00');gc.fillStyle=gradient;gc.fillRect(0,0,128,128);
+ const glowTexture=new THREE.CanvasTexture(glowCanvas);glowTexture.colorSpace=THREE.SRGBColorSpace;
+ const aura=new THREE.Mesh(new THREE.PlaneGeometry(9,9),new THREE.MeshBasicMaterial({map:glowTexture,transparent:true,depthWrite:false,opacity:.9,toneMapped:false}));aura.rotation.x=-Math.PI/2;aura.position.y=-.94;g.add(aura);
+ g.userData.region=r;regionGroups.push(g);
+ const label=document.createElement('button');label.className='region-label';label.dataset.nation=r.id;label.textContent=r.name;label.onclick=()=>enterNation(r);document.body.appendChild(label);regionLabelEntries.push({el:label,obj:g});
+}
+regions.forEach(makeIsland);
+const nation=new THREE.Group();nation.visible=false;scene.add(nation);let characterEntries=[];
+function add(geo,material,x,y,z,sx=1,sy=1,sz=1){const mesh=new THREE.Mesh(geo,material);mesh.position.set(x,y,z);mesh.scale.set(sx,sy,sz);nation.add(mesh);return mesh}
+function clearNation(){while(nation.children.length){const o=nation.children.pop();o.traverse?.(n=>{n.geometry?.dispose();if(n.material){if(Array.isArray(n.material))n.material.forEach(m=>m.dispose());else n.material.dispose()}})}characterEntries.forEach(c=>c.label.remove());characterEntries=[]}
+function buildNation(r){
+ clearNation();kingdomScenery(nation,r);
+ r.chars.forEach((name,i)=>{const x=i===0?-2.0:2.0,z=2.2;const pedestal=add(new THREE.CylinderGeometry(.65,.8,.45,18),mat(r.id==='air'?'#BA9872':'#1d3442'),x,.30,z);const body=add(new THREE.CapsuleGeometry(.38,.9,5,10),mat(r.accent),x,1.15,z);body.userData.character=name;const head=add(new THREE.SphereGeometry(.34,16,12),mat('#e6c2a0'),x,1.85,z);head.userData.character=name;const hair=add(new THREE.SphereGeometry(.36,16,10),mat('#292b32'),x,2.02,z);hair.scale.set(1,.55,1);hair.userData.character=name;const marker=new THREE.Group();marker.position.set(x,2.5,z);marker.userData.character=name;nation.add(marker);const glow=new THREE.Mesh(new THREE.TorusGeometry(.5,.055,8,32),new THREE.MeshBasicMaterial({color:r.accent}));glow.rotation.x=Math.PI/2;marker.add(glow);const label=document.createElement('button');label.className='character-label';label.dataset.nation=r.id;label.textContent=name;label.onclick=()=>openCharacter(name,r);document.body.appendChild(label);characterEntries.push({obj:marker,label,name});});
+}
+// Click raycasting supports both the islands and the character markers.
+const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let pointerDown=null;renderer.domElement.addEventListener('pointerdown',e=>{pointerDown={x:e.clientX,y:e.clientY}});renderer.domElement.addEventListener('pointerup',e=>{if(!pointerDown)return;const moved=Math.hypot(e.clientX-pointerDown.x,e.clientY-pointerDown.y);pointerDown=null;if(moved>7)return;pointer.x=e.clientX/innerWidth*2-1;pointer.y=-(e.clientY/innerHeight)*2+1;raycaster.setFromCamera(pointer,camera);if(overview.visible){const hits=raycaster.intersectObjects(regionGroups,true);if(hits.length){let o=hits[0].object;while(o&&!o.userData.region)o=o.parent;if(o?.userData.region)enterNation(o.userData.region)}}else{const hits=raycaster.intersectObjects(nation.children,true);let found=null;for(const h of hits){let o=h.object;while(o&&o.userData.character===undefined)o=o.parent;if(o?.userData.character){found=o.userData.character;break}}if(found)openCharacter(found,currentRegion)}});
+function projectLabel(obj,el,y=2.5){const p=new THREE.Vector3(0,y,0);obj.localToWorld(p);p.project(camera);if(p.z>1 || Math.abs(p.x)>1.1 || Math.abs(p.y)>1.1){el.style.display='none';return}el.style.display='block';el.style.left=((p.x*.5+.5)*innerWidth)+'px';el.style.top=((-p.y*.5+.5)*innerHeight)+'px'}
+function animate(){requestAnimationFrame(animate);controls.update();regionLabelEntries.forEach(({el,obj})=>{if(overview.visible)projectLabel(obj,el,3.4);else el.style.display='none'});characterEntries.forEach(({obj,label})=>{if(nation.visible)projectLabel(obj,label,.65);else label.style.display='none'});if(!document.hidden)renderer.render(scene,camera)}animate();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+// Friendly fallback if the CDN or WebGL is unavailable.
+
+ world3D={enter(r){overview.visible=false;nation.visible=true;buildNation(r);controls.target.set(0,0,0);camera.position.set(0,20,26);},home(){overview.visible=true;nation.visible=false;clearNation();controls.target.set(0,0,0);camera.position.set(0,19,27);},reset(){controls.reset();controls.target.set(0,0,0);}};
+ if(currentRegion)world3D.enter(currentRegion);
+ $('#sceneStatus').textContent='3D world ready · Menu also available.';
+ $('#resetView').disabled=false;
+ $('#scene').classList.add('ready');
+ }catch(error){
+ console.warn('3D unavailable; using accessible guide menu.',error);
+ document.querySelectorAll('.region-label,.character-label').forEach(e=>e.remove());
+ $('#scene').replaceChildren();
+ $('#sceneStatus').textContent='3D unavailable. All guides and activities work using the menu below.';
+ }
+}
+const dialogue={
+'Katara':{intro:'Katara brings warmth, determination, and care to the people around her. Choose what you would like to work through.',topics:[['I feel overwhelmed','You do not have to carry everything at once. Katara might remind you that caring for others matters, but your own needs matter too. Try naming one thing that feels heavy, then choose one small part you can address today.','Pause and place both feet on the floor. Breathe in gently for four counts and out for six. Repeat three times, without forcing your breath.'],['I am being hard on myself','Being compassionate does not mean pretending everything is easy. Try speaking to yourself as you would speak to a friend you love: with honesty, patience, and kindness.','Write down one sentence you would say to a friend in your situation. Read it back to yourself.'],['I need a boundary','You can care about someone and still need rest or space. A boundary is information about what you can manage, not a punishment.','Practice: “I care about this, but I cannot take it on right now. I can ____ instead.”']]},
+'Sokka':{intro:'Sokka uses planning, curiosity, and humor to face difficult situations. Pick a challenge and make it a little more manageable.',topics:[['I have too much to do','When everything feels urgent, make a quick plan. List what is on your mind, then choose the one task that is both important and possible to start.','Make a three-item list: do now, do later, ask for help. Pick just one first step.'],['I am worried about uncertainty','You cannot plan for every possible outcome. Focus on what you know, what you can influence, and what you may need to leave open.','Draw two columns: “Within my control” and “Outside my control.” Put one worry in the right column and one useful action in the left.'],['I need a reset','A little humor or a change of scene can create breathing room. You do not need to solve the whole problem in this moment.','Stand up, stretch your arms, look away from your screen, and notice three things that make you smile.']]},
+'Zuko':{intro:'Zuko knows what it is like to struggle with anger, expectations, and the question of who you want to become.',topics:[['I am angry','Anger can signal that something matters or feels unfair. You can acknowledge it without letting it choose your next action.','Pause before responding. Relax your jaw and hands. Name the feeling and the need underneath it: respect, safety, fairness, or space.'],['I feel like I am not good enough','Your worth is not a score you earn by meeting someone else’s expectations. Growth can include mistakes and still be real.','Write one thing you are learning, not just one thing you have achieved.'],['I made a mistake','A mistake is something that happened; it is not your entire identity. Take responsibility where needed, repair what you can, and decide what you want to do differently.','Try these three prompts: What happened? What can I repair? What can I learn?']]},
+'Iroh':{intro:'Iroh encourages patience, perspective, and small moments of rest. There is wisdom in slowing down.',topics:[['I cannot switch off','Rest is not a reward you have to earn. Even a short pause can help you return with a little more steadiness.','Unclench your shoulders. Take three comfortable breaths. Notice the support of the chair or floor beneath you.'],['I need perspective','When a problem fills your whole view, gently widen the frame. What else is true today, even if the problem is still there?','Name one challenge, one support you have, and one thing that can wait until tomorrow.'],['I feel stuck','A small change can create a new path. You do not need the perfect answer before taking a gentle next step.','Choose a tiny action that takes less than five minutes. Make it easy enough to begin now.']]},
+'Toph':{intro:'Toph is direct, independent, and grounded. She reminds you that your strengths do not have to look like anyone else’s.',topics:[['I doubt myself','Confidence can grow from evidence. Remember a time you handled something difficult, even if it was imperfect.','Name one skill you used to get through a past challenge. How could that skill help you today?'],['I need to set boundaries','Standing your ground can be respectful. You do not have to explain every boundary until someone agrees with it.','Practice saying: “That does not work for me.” You can keep the sentence short and calm.'],['I feel overwhelmed','Come back to what is solid and immediate. You can take the next step without solving every step.','Grounding: press your feet gently into the floor. Notice five things you see, four things you feel, and three things you hear.']]},
+'King Bumi':{intro:'Bumi approaches problems with imagination and flexibility. Sometimes a different angle reveals a possibility you had not considered.',topics:[['I feel stuck in one way of thinking','A flexible mind can consider more than one route. You do not need to abandon your first idea; just give another idea a chance.','Ask: “What is one other explanation?” or “What would I try if I were not afraid of looking silly?”'],['I am afraid to fail','Trying something new involves uncertainty. You can treat the first attempt as information rather than a final judgment.','Choose a low-stakes experiment. Decide what you want to learn, not whether you must succeed.'],['I need some joy','Play and curiosity are meaningful parts of wellbeing. A small enjoyable moment can help make a hard day feel less narrow.','Pick one playful five-minute activity: doodle, move to a song, invent a silly story, or explore something new.']]},
+'Aang':{intro:'Aang brings lightness, curiosity, and mindfulness. He can help you pause when thoughts and feelings become loud.',topics:[['I feel anxious','You do not have to fight every thought. Notice it, name it as a thought, and gently return attention to what is happening right now.','Try a sensory check-in: notice five things you see, four you feel, three you hear, two you smell, and one you taste.'],['I have too many thoughts','Thoughts can come and go like air moving through the sky. You can notice them without needing to follow each one.','For one minute, notice your breathing. When a thought appears, quietly say “thinking,” then return to the breath.'],['I need to accept change','Change can be uncomfortable and still make room for growth. You can take time to adjust rather than demanding instant acceptance.','Finish this sentence: “One thing I can allow to be uncertain today is…”']]},
+'Monk Gyatso':{intro:'Gyatso offers gentle perspective and compassion. His guidance centers on being present and treating yourself and others with care.',topics:[['I feel disconnected','A moment of connection can begin with noticing the people, places, and small details around you.','Send a simple message to someone you trust, or spend a minute noticing the sounds and life around you.'],['I am judging myself','You deserve kindness while you are learning. Compassion can make it easier to face what is difficult.','Place a hand over your heart if comfortable. Say: “This is a difficult moment. I can meet it with patience.”'],['I need calm','Calm does not require a perfectly quiet mind. It can begin with a gentle return to the present.','Look around slowly. Choose one object and notice its color, shape, texture, and how light falls on it.']]}
+};
+function setPanel(tag,title,text,hint){$('#panelTag').textContent=tag;$('#panelTitle').textContent=title;$('#panelText').textContent=text;$('#panelHint').textContent=hint}
+function renderWorldNavigation(){
+ const nav=$('#worldNavigation');nav.replaceChildren();
+ const entries=currentRegion?currentRegion.chars.map(name=>({name,color:currentRegion.color,action:()=>openCharacter(name,currentRegion)})):regions.map(r=>({name:r.name,color:r.color,action:()=>enterNation(r)}));
+ entries.forEach(item=>{const btn=document.createElement('button');btn.className='nav-choice';btn.textContent=item.name;btn.style.setProperty('--choice',item.color);btn.onclick=item.action;nav.append(btn);});
+}
+function enterNation(r){document.body.dataset.nation=r.id;currentRegion=r;world3D?.enter(r);$('#heading').textContent=r.name;$('#subheading').textContent=r.theme+' · Meet your guides.';setPanel('Nation selected',r.name,r.desc,`Meet ${r.chars[0]} or ${r.chars[1]} to try a short reflection.`);$('#backBtn').style.display='inline-block';$('#bottomNote').textContent='Select a guide · Drag the world to look around';renderWorldNavigation();}
+function goHome(){delete document.body.dataset.nation;currentRegion=null;world3D?.home();$('#heading').textContent='Elemental Balance';$('#subheading').textContent='Four nations. Eight guides. One journey toward balance.';setPanel('World map','Welcome, traveler.','Four nations, four different paths toward balance. Choose a region and meet its guides.','Choose a kingdom or find a guide.');$('#backBtn').style.display='none';$('#bottomNote').textContent='Select a nation · Drag to rotate the world';renderWorldNavigation();}
+function openCharacter(name,r){const data=dialogue[name];if(!data)return;$('#dialogueModal').dataset.nation=r.id;$('#dialogueEyebrow').textContent=r.name+' · Character guide';$('#dialogueTitle').textContent=name;$('#dialogueIntro').textContent=data.intro;$('#topicList').innerHTML='';$('#adviceArea').innerHTML='';data.topics.forEach(([topic,advice,activity],idx)=>{const b=document.createElement('button');b.className='topic';b.textContent=topic;b.onclick=()=>showAdvice(name,topic,advice,activity);$('#topicList').appendChild(b)});openOverlay($('#dialogueModal'));}
+function showAdvice(name,topic,advice,activity){stopBreathing();$('#adviceArea').innerHTML='';const heading=document.createElement('h3');heading.textContent=topic;heading.style.margin='12px 0 4px';const quote=document.createElement('div');quote.className='quote';quote.textContent=advice;const ex=document.createElement('div');ex.className='exercise';const strong=document.createElement('strong');strong.textContent='A small practice';const p=document.createElement('p');p.textContent=activity;p.style.margin='6px 0 0';ex.append(strong,p);addInteractivePractice(ex,name,topic);const permission=document.createElement('label');permission.className='inline-check';const opt=document.createElement('input');opt.type='checkbox';opt.checked=$('#trackingConsent').checked;opt.onchange=()=>{$('#trackingConsent').checked=opt.checked;};permission.append(opt,document.createTextNode('Save this completed practice on this device'));ex.append(permission);const done=document.createElement('button');done.className='btn';done.textContent='I tried this';done.style.marginTop='14px';done.onclick = () => {
+    done.textContent = "✓ Practice completed";
+    done.disabled = true;
+    const stop=ex.querySelector(".stop-breath:not(:disabled)");if(stop)stop.click();
+    const consent = opt;
+
+    if (consent && consent.checked) {
+        const saved = savePractice(name, topic);
+        showToast(saved ? "Practice completed and saved!" : "Practice completed, but could not save on this device.");
+    } else {
+        showToast("Practice completed!");
+    }
+};
+$('#adviceArea').append(heading,quote,ex,done);}
+function showToast(msg){$('#toast').textContent=msg;$('#toast').classList.add('show');setTimeout(()=>$('#toast').classList.remove('show'),2100)}
+$('#backBtn').onclick=goHome;$('#resetView').onclick=()=>world3D?.reset();
+// Wellness check-in modal
+
+// Weighted recommendation rules
+
+const guideProfiles = [
+    { name: "Sokka", moods: { overwhelmed: 5, anxious: 2, angry: 1, unmotivated: 2, confidence: 1, disconnected: 1 }, concerns: { school: 5, relationships: 2, expectations: 2, uncertainty: 3, stress: 3 } },
+    { name: "Katara", moods: { overwhelmed: 4, anxious: 3, angry: 2, unmotivated: 2, confidence: 2, disconnected: 3 }, concerns: { school: 3, relationships: 5, expectations: 3, uncertainty: 2, stress: 3 } },
+    { name: "Zuko", moods: { overwhelmed: 2, anxious: 2, angry: 5, unmotivated: 2, confidence: 3, disconnected: 2 }, concerns: { school: 2, relationships: 4, expectations: 5, uncertainty: 2, stress: 3 } },
+    { name: "Iroh", moods: { overwhelmed: 3, anxious: 3, angry: 2, unmotivated: 5, confidence: 2, disconnected: 2 }, concerns: { school: 2, relationships: 3, expectations: 3, uncertainty: 3, stress: 5 } },
+    { name: "Toph", moods: { overwhelmed: 3, anxious: 2, angry: 3, unmotivated: 2, confidence: 5, disconnected: 1 }, concerns: { school: 2, relationships: 3, expectations: 3, uncertainty: 3, stress: 3 } },
+    { name: "King Bumi", moods: { overwhelmed: 2, anxious: 2, angry: 1, unmotivated: 4, confidence: 3, disconnected: 2 }, concerns: { school: 2, relationships: 2, expectations: 2, uncertainty: 5, stress: 3 } },
+    { name: "Aang", moods: { overwhelmed: 3, anxious: 5, angry: 2, unmotivated: 2, confidence: 2, disconnected: 2 }, concerns: { school: 2, relationships: 3, expectations: 2, uncertainty: 4, stress: 4 } },
+    { name: "Monk Gyatso", moods: { overwhelmed: 2, anxious: 2, angry: 2, unmotivated: 2, confidence: 2, disconnected: 5 }, concerns: { school: 1, relationships: 4, expectations: 3, uncertainty: 3, stress: 3 } }
+];
+
+// Hand-authored matching weights: not a clinical or trained AI score.
+function recommendGuide(mood, concern) {
+    const consent = document.getElementById("trackingConsent").checked;
+    const practices = consent ? readPractices() : [];
+    return guideProfiles.map(guide => {
+        const moodScore = guide.moods[mood] ?? 0;
+        const concernScore = guide.concerns[concern] ?? 0;
+        return {
+            name: guide.name, moodScore, concernScore,
+            score: moodScore + concernScore,
+            previousPractices: practices.filter(p => p.character === guide.name).length
+        };
+    }).sort((a, b) => b.score - a.score || b.moodScore - a.moodScore || a.previousPractices - b.previousPractices);
+}
+let selectedGuide = null;
+
+document.getElementById("recommendBtn").onclick = () => {
+
+    if (textSafetyBlocked) return;
+    const mood = document.getElementById("mood").value;
+
+    const concern =
+        document.getElementById("concern").value;
+
+    const energy =
+        document.getElementById("energy").value;
+
+    const results = recommendGuide(mood, concern);
+
+    selectedGuide = results[0];
+    let recommendationReason = "This guide has the highest overall match for your current selections.";
+    if (results.some(guide => guide.score === selectedGuide.score &&
+        guide.moodScore === selectedGuide.moodScore &&
+        guide.previousPractices > selectedGuide.previousPractices)) {
+        recommendationReason += " Your saved history also helps break a tie between equally matched guides.";
+    }
+
+    const duration = {
+        low: 2,
+        medium: 5,
+        high: 10
+    }[energy];
+
+    const resultArea =
+        document.getElementById("recommendationResult");
+
+    const guideNation = regions.find(region =>
+        region.chars.includes(selectedGuide.name)
+    );
+    const guideColor = guideNation?.color || "#35C9E6";
+
+    const matchBar = (label, score, max, color) => `
+        <div class="match-row" style="--bar-color:${color}">
+            <div class="match-label">
+                <span>${label}</span><strong>${score}/${max}</strong>
+            </div>
+            <div class="match-track" role="progressbar"
+                 aria-label="${label}" aria-valuenow="${score}"
+                 aria-valuemin="0" aria-valuemax="${max}">
+                <div class="match-fill" style="width:${score / max * 100}%"></div>
+            </div>
+        </div>
+    `;
+
+    resultArea.innerHTML = `
+        <div class="recommendation-card" data-nation="${guideNation?.id || ""}" style="--guide-color:${guideColor}">
+            <div class="eyebrow">Recommended Character · ${guideNation?.name || "Wellness guide"}</div>
+            <h2 class="guide-name">${selectedGuide.name}</h2>
+            <p>${recommendationReason}</p>
+            <div class="match-panel">
+                <strong>Why this guide?</strong>
+                ${matchBar("Mood match", selectedGuide.moodScore, 5, guideColor)}
+                ${matchBar("Concern match", selectedGuide.concernScore, 5, guideNation?.accent || "#85D6A0")}
+                ${matchBar("Overall match", selectedGuide.score, 10, "#E6B85C")}
+                <p class="small">Rule-based matching scores, not clinical ratings or AI confidence.</p>
+            </div>
+            <p class="session-note"><span aria-hidden="true">◷</span> Suggested session: ${duration} minutes</p>
+            <button class="btn" id="visitGuideBtn">Visit My Guide</button>
+        </div>
+    `;
+
+    document.getElementById("visitGuideBtn").onclick =
+        () => visitRecommendedGuide(selectedGuide.name);
+
+};
+function visitRecommendedGuide(characterName) {
+
+    const targetRegion = regions.find(region =>
+        region.chars.includes(characterName)
+    );
+
+    if (!targetRegion) {
+        showToast("Guide not found");
+        return;
+    }
+
+    const concern =
+        document.getElementById("concern").value;
+
+    closeOverlay($("#checkInModal"));
+
+    enterNation(targetRegion);
+
+    {
+        openCharacter(characterName, targetRegion);
+
+        const topicIndex =
+            topicRecommendations[characterName]?.[concern] ?? 0;
+
+        const [topic, advice, activity] =
+            dialogue[characterName].topics[topicIndex];
+
+        showAdvice(
+            characterName,
+            topic,
+            advice,
+            activity
+        );
+
+    }
+}
+const topicRecommendations = {
+
+    "Sokka": {
+        school: 0,
+        uncertainty: 1,
+        stress: 2
+    },
+
+    "Katara": {
+        relationships: 2,
+        expectations: 1,
+        stress: 0
+    },
+
+    "Zuko": {
+        expectations: 1,
+        relationships: 0,
+        school: 2,
+        stress: 0
+    },
+
+    "Iroh": {
+        stress: 0,
+        school: 2
+    },
+
+    "Toph": {
+        relationships: 1,
+        expectations: 0,
+        school: 2
+    },
+
+    "King Bumi": {
+        uncertainty: 1,
+        stress: 2
+    },
+
+    "Aang": {
+        uncertainty: 2,
+        stress: 0
+    },
+
+    "Monk Gyatso": {
+        relationships: 0,
+        expectations: 1,
+        stress: 2
+    }
+};
+function savePractice(name, topic) {
+    try {
+        const practices = readPractices();
+        practices.push({ character: name, topic, completedAt: new Date().toISOString() });
+        localStorage.setItem("completedPractices", JSON.stringify(practices));
+        return true;
+    } catch (error) {
+        return false;
+    }
+}
+
+// Local multinomial naive Bayes model: learn token counts from labeled synthetic examples.
+// No text is sent anywhere or persisted. The model is a student prototype, not a medical tool.
+const moodExamples={
+ overwhelmed:['too much to do everything piling up','three exams tomorrow and no idea where to start','cannot keep up with all my work','swamped with assignments and responsibilities','so many deadlines at once','everything feels like too much','my schedule is packed and i am drowning in tasks','i have a huge list and cannot begin','juggling school and chores feels impossible','i am overloaded with homework and projects','too many things happening at the same time','all my tasks are stacking up'],
+ anxious:['nervous about what will happen','worried something bad will happen','my thoughts keep racing','i am scared about tomorrow','anxious and cannot stop worrying','what if i mess up','i feel tense before my presentation','i keep imagining the worst','i am afraid of the unknown','my mind is stuck on what could go wrong','i feel uneasy about the future','i am nervous and worried'],
+ angry:['i am angry with my friend','furious after an argument','i feel irritated and frustrated','my brother made me mad','i am upset that it was unfair','i want to yell because i am annoyed','i lost my temper','i feel resentment after a fight','someone disrespected me and i am angry','i get mad so easily','i am frustrated with people','i feel irritated by what happened'],
+ unmotivated:['i do not feel like doing anything','i cannot find motivation to start','i have no energy for my tasks','i feel stuck and bored','i keep putting things off','nothing seems interesting right now','i am exhausted and cannot get started','i procrastinate every afternoon','i feel drained and unmotivated','i need a break and some rest','i am tired of trying','i have lost interest in my projects'],
+ confidence:['i feel not good enough','i doubt my abilities','i am afraid i will fail','i compare myself to everyone','i do not believe in myself','i feel embarrassed by my mistakes','everyone seems better than me','i am insecure about my skills','i worry i will disappoint people','i feel like a failure','i am hard on myself','i need more confidence'],
+ disconnected:['i feel lonely and left out','nobody seems to understand me','i miss my friends','i feel isolated from everyone','i do not feel like i belong','i feel alone even around people','my friends have stopped inviting me','i feel distant from my family','i wish i had someone to talk to','i feel disconnected and invisible','i want to feel included','i have nobody to hang out with']
+};
+const concernExamples={
+ school:['three exams tomorrow and no idea where to start','homework assignments deadlines','my grades are dropping','school workload is too much','studying for tests and quizzes','i have a math project due','my teacher assigned extra work','classes and college applications','i have a huge test tomorrow','academic pressure from exams','i cannot finish my essay','i need to study for finals'],
+ relationships:['argument with my friend','my parents and i disagree','i am angry with my friend','someone at school excluded me','my family does not understand me','i miss my friends','my sibling and i had a fight','i want to set boundaries with people','my friend stopped texting me','i feel alone in my group','i have conflict with a teammate','my friends are ignoring me'],
+ expectations:['i need to be perfect','i keep comparing myself to others','i worry i will disappoint people','i expect too much from myself','i feel not good enough','i need to meet high standards','i am afraid of making mistakes','my goals feel impossible','i pressure myself to succeed','everyone expects me to win','i am hard on myself','i feel like a failure'],
+ uncertainty:['i do not know what will happen','worried about the future','plans keep changing','i cannot predict the outcome','i have a big decision to make','i am scared of the unknown','what if things go wrong','i feel unsure which path to choose','i cannot control everything','i am moving to a new place','i do not know what comes next','i am unsure about tomorrow'],
+ stress:['i feel tense and stressed','i cannot switch off','i feel drained every day','i need a break from everything','i have been exhausted lately','i want to find calm','i am under constant pressure','i have no time to relax','i am mentally tired','i feel burned out','my mind never rests','i need a moment to breathe']
+};
+// Additional synthetic examples improve recognition of short, everyday expressions.
+const moodExtra={
+ overwhelmed:['overwhelmed','overwhelming','overload','too much','too busy','buried in schoolwork','cannot handle everything','so much homework','stressed by deadlines','too many assignments','too many exams','everything is piling up'],
+ anxious:['anxious','anxiety','panic','nervous','worried','worry','scared','fear','overthinking','afraid','anxious about exams','worried about a test','nervous about school'],
+ angry:['angry','anger','mad','furious','annoyed','irritated','frustrated','upset with my friend','angry at my parents','angry about school','mad at someone'],
+ unmotivated:['unmotivated','motivation','no motivation','lazy','bored','exhausted','tired','drained','burned out','cannot focus','no energy','do not want to study'],
+ confidence:['confidence','insecure','self doubt','not good enough','low self esteem','worthless at school','not smart enough','afraid of failing','disappointed in myself','doubt myself'],
+ disconnected:['disconnected','lonely','loneliness','isolated','alone','left out','excluded','no friends','miss my friend','nobody talks to me']
+};
+const concernExtra={
+ school:['school','homework','exam','test','grades','assignment','studying','college','class','teacher','quiz','schoolwork','academic stress','failed an exam','worried about school'],
+ relationships:['relationship','friend','family','parents','argument','fight','friendship','bullying','classmate','partner','boyfriend','girlfriend','social conflict','angry at my friend'],
+ expectations:['expectations','perfection','perfect','pressure to succeed','self doubt','confidence','failure','not good enough','disappointing others','self esteem','compare myself'],
+ uncertainty:['uncertainty','uncertain','future','unknown','decision','change','what if','not sure','worried about tomorrow','cannot predict what will happen'],
+ stress:['stress','stressed','stressful','burnout','exhausted','tired','overworked','no energy','need rest','need a break','overwhelmed by everything','cannot relax','general stress']
+};
+for(const [k,v] of Object.entries(moodExtra))moodExamples[k].push(...v);
+for(const [k,v] of Object.entries(concernExtra))concernExamples[k].push(...v);
+const stopWords=new Set('i a an the is am are was were be to of for on in at my me it this that and or with so very just have has had do does did feel feeling really been like today can could would should will get got'.split(' '));
+const wordAliases={exams:'exam',tests:'test',quizzes:'quiz',assignments:'assignment',friends:'friend',relationships:'relationship',arguments:'argument',classes:'class',projects:'project',deadlines:'deadline',grades:'grade',tasks:'task',worries:'worry',worrying:'worry',stressing:'stress',stressed:'stress',stressful:'stress',anxiety:'anxious',nervousness:'nervous',anger:'angry',loneliness:'lonely',overwhelming:'overwhelmed',overloaded:'overload',failing:'fail',failed:'fail',mistakes:'mistake',expectations:'expectation',studies:'study',studying:'study',schoolwork:'homework'};
+function tokenize(text){return (text.toLowerCase().replace(/’/g,"'").replace(/\b(can't|cannot)\b/g,'can not').replace(/\b(don't|doesn't|didn't)\b/g,'do not').replace(/\b(i'm|im)\b/g,'i am').replace(/\b(won't)\b/g,'will not').match(/[a-z]+(?:'[a-z]+)?/g)||[]).map(w=>wordAliases[w]||w).filter(w=>!stopWords.has(w));}
+function trainNB(examples){
+ const vocab=new Set(),classes=[];let totalDocs=0;
+ for(const [label,docs] of Object.entries(examples)){
+  const counts=new Map();let total=0;totalDocs+=docs.length;
+  for(const doc of docs)for(const word of tokenize(doc)){vocab.add(word);counts.set(word,(counts.get(word)||0)+1);total++;}
+  classes.push({label,counts,total,docs:docs.length});
+ }
+ return {vocab,classes,totalDocs};
+}
+function predictNB(model,text){
+ const words=tokenize(text).filter(w=>model.vocab.has(w));
+ // A single informative word can be sufficient. Ignore words absent from training.
+ if(!words.length)return null;
+ const ranked=model.classes.map(c=>({label:c.label,score:Math.log(c.docs/model.totalDocs)+words.reduce((sum,w)=>sum+Math.log(((c.counts.get(w)||0)+1)/(c.total+model.vocab.size)),0)})).sort((a,b)=>b.score-a.score);
+ // Still abstain on ambiguous results and avoid classifying based on class priors alone.
+ const top=model.classes.find(c=>c.label===ranked[0].label);
+ if(!words.some(w=>model.classes.filter(c=>c.counts.has(w)).length===1 || (top.counts.get(w)||0)>Math.max(...model.classes.filter(c=>c!==top).map(c=>c.counts.get(w)||0))))return null;
+ return ranked[0].score-ranked[1].score<.22?null:ranked[0].label;
+}
+const moodModel=trainNB(moodExamples), concernModel=trainNB(concernExamples);
+let textSafetyBlocked=false;
+const urgentPattern=/\b(kill myself|end my life|take my own life|hurt myself|harm myself|self[- ]harm|suicid\w*|want to die|wish i (?:was|were) dead|don'?t want to (?:live|be alive)|not want to live|no reason to live|hurt someone|kill someone|hurt others|in immediate danger|not safe|someone is hurting me)\b/i;
+function invalidateRecommendation(){ $('#recommendationResult').replaceChildren(); selectedGuide=null; }
+function clearText(){ $('#feelingText').value='';$('#analysisResult').replaceChildren();textSafetyBlocked=false;$('#recommendBtn').disabled=false; }
+function setMode(mode){const text=mode==='text';$('#textCheckIn').hidden=!text;$('#manualMode').setAttribute('aria-pressed',String(!text));$('#textMode').setAttribute('aria-pressed',String(text));invalidateRecommendation();if(!text)clearText();}
+$('#manualMode').onclick=()=>setMode('manual');$('#textMode').onclick=()=>setMode('text');
+$('#feelingText').addEventListener('input',()=>{invalidateRecommendation();$('#analysisResult').replaceChildren();textSafetyBlocked=urgentPattern.test($('#feelingText').value);$('#recommendBtn').disabled=true;if(textSafetyBlocked)showSafetyNotice();});
+function showSafetyNotice(){textSafetyBlocked=true;$('#recommendBtn').disabled=true;const area=$('#analysisResult');area.replaceChildren();const card=document.createElement('div');card.className='analysis-notice alert';const p=document.createElement('p');p.textContent='Your words may indicate a need for immediate human support. This app cannot assess your safety. If you may hurt yourself or someone else, tell a trusted adult nearby and seek urgent help. In the US, call or text 988; call 911 for immediate danger.';const button=document.createElement('button');button.className='btn';button.textContent='Open support resources';button.onclick=openSupport;card.append(p,button);area.append(card);}
+$('#analyzeText').onclick=()=>{
+ const text=$('#feelingText').value.trim();const area=$('#analysisResult');area.replaceChildren();invalidateRecommendation();
+ if(urgentPattern.test(text)){showSafetyNotice();return;}
+ textSafetyBlocked=false;$('#recommendBtn').disabled=false;
+ const mood=predictNB(moodModel,text),concern=predictNB(concernModel,text);
+ if(mood)$('#mood').value=mood;if(concern)$('#concern').value=concern;
+ const card=document.createElement('div');card.className='analysis-notice';const p=document.createElement('p');
+ const label=(id,v)=>v?document.querySelector(`#${id} option[value="${v}"]`).textContent:'Not enough information — choose manually';
+ p.textContent=`Suggested mood: ${label('mood',mood)}. Suggested concern: ${label('concern',concern)}. Review the dropdowns below. If a suggestion is missing, select the option that best describes you before choosing a guide.`;
+ const note=document.createElement('p');note.className='small';note.textContent='Experimental text classification, not a diagnosis. The model can misunderstand context; use your own judgment. No text is saved.';card.append(p,note);area.append(card);
+};
+['mood','concern','energy','trackingConsent'].forEach(id=>$('#'+id).addEventListener('change',invalidateRecommendation));
+// Modal focus management, Escape, and keyboard trap for existing overlays.
+let activeOverlay=null,returnFocus=null;let breathingTimer=null;
+function openOverlay(el){if(activeOverlay&&activeOverlay!==el)closeOverlay(activeOverlay);returnFocus=document.activeElement;activeOverlay=el;el.classList.add('open');el.querySelector('button')?.focus();}
+function closeOverlay(el){el.classList.remove('open');if(el.id==='dialogueModal'){stopBreathing();$('#adviceArea').replaceChildren();}if(el.id==='checkInModal'){clearText();setMode('manual');}if(activeOverlay===el){activeOverlay=null;if(returnFocus?.isConnected)returnFocus.focus();returnFocus=null;}}
+$('#checkInBtn').onclick=()=>openOverlay($('#checkInModal'));
+$('#closeCheckIn').onclick=()=>closeOverlay($('#checkInModal'));
+$('#closeModal').onclick=()=>closeOverlay($('#dialogueModal'));
+['checkInModal','dialogueModal'].forEach(id=>$('#'+id).addEventListener('click',e=>{if(e.target===$('#'+id))closeOverlay($('#'+id));}));
+document.addEventListener('keydown',e=>{if(!activeOverlay||$('#supportDialog').open)return;if(e.key==='Escape'){e.preventDefault();closeOverlay(activeOverlay);return;}if(e.key==='Tab'){const nodes=[...activeOverlay.querySelectorAll('button:not(:disabled),input:not(:disabled),textarea,select,a[href]')].filter(el=>el.getClientRects().length);if(!nodes.length)return;const first=nodes[0],last=nodes.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
+function openSupport(){const stop=document.querySelector(".stop-breath:not(:disabled)");if(stop)stop.click();else stopBreathing();if(!$('#supportDialog').open)$('#supportDialog').showModal();}
+$('#supportBtn').onclick=openSupport;$('#closeSupport').onclick=()=>$('#supportDialog').close();document.querySelectorAll('[data-support]').forEach(b=>b.onclick=openSupport);
+// Three activity widgets. Entries stay in the DOM only and are discarded on closing or switching topics.
+function stopBreathing(){if(breathingTimer!==null){clearInterval(breathingTimer);breathingTimer=null;}}
+function addInteractivePractice(parent,name,topic){
+ let type=null;
+ if((name==='Katara'&&topic==='I feel overwhelmed')||(name==='Aang'&&topic==='I have too many thoughts')||(name==='Iroh'&&topic==='I cannot switch off'))type='breath';
+ if((name==='Aang'&&topic==='I feel anxious')||(name==='Toph'&&topic==='I feel overwhelmed'))type='ground';
+ if(name==='Sokka'&&topic==='I have too much to do')type='plan';
+ if(!type)return;
+ const wrap=document.createElement('section');wrap.className='interactive-practice';
+ if(type==='breath'){
+ wrap.innerHTML='<div class="breathing-orb" aria-hidden="true">Breathe</div><p class="breath-instruction" aria-live="polite">Optional: breathe gently, stop if uncomfortable.</p><p class="breath-count" aria-hidden="true">30 seconds · 3 cycles</p><div class="practice-controls"><button class="btn start-breath">Start breathing</button><button class="btn secondary stop-breath" disabled>Stop</button></div>';
+ const orb=wrap.querySelector('.breathing-orb'),instruction=wrap.querySelector('.breath-instruction'),count=wrap.querySelector('.breath-count'),start=wrap.querySelector('.start-breath'),stop=wrap.querySelector('.stop-breath');
+ function reset(message){stopBreathing();orb.className='breathing-orb';orb.textContent='Rest';instruction.textContent=message;start.disabled=false;stop.disabled=true;}
+ start.onclick=()=>{stopBreathing();let t0=performance.now(),lastPhase='';start.disabled=true;stop.disabled=false;
+ const tick=()=>{const elapsed=Math.floor((performance.now()-t0)/1000);if(elapsed>=30){count.textContent='0 seconds remaining';reset('Finished. You can mark the practice complete if you tried it.');return;}const phase=elapsed%10<4?'inhale':'exhale';if(phase!==lastPhase){orb.className='breathing-orb '+phase;orb.textContent=phase==='inhale'?'Breathe in':'Breathe out';instruction.textContent=phase==='inhale'?'Breathe in gently':'Breathe out slowly';lastPhase=phase;}count.textContent=`${30-elapsed} seconds remaining · cycle ${Math.floor(elapsed/10)+1}/3`;};tick();breathingTimer=setInterval(tick,100);};stop.onclick=()=>reset('Stopped. You can continue when you feel comfortable.');
+ }else if(type==='ground'){
+ const labels=['5 things you can see','4 things you can feel','3 things you can hear','2 things you can smell','1 thing you can taste'];const fields=document.createElement('div');fields.className='practice-fields';const status=document.createElement('p');status.setAttribute('role','status');status.textContent='0 of 5 steps checked';
+ for(const label of labels){const row=document.createElement('label');row.className='inline-check';const box=document.createElement('input');box.type='checkbox';box.onchange=()=>{status.textContent=`${fields.querySelectorAll('input:checked').length} of 5 steps checked`;};row.append(box,document.createTextNode(label));fields.append(row);}wrap.append(fields,status);const note=document.createElement('p');note.className='small';note.textContent='Skip any sense that is unavailable or uncomfortable.';wrap.append(note);
+ }else{
+ const fields=document.createElement('div');fields.className='practice-fields';for(const label of ['Do now','Do later','Ask for help']){const row=document.createElement('label');row.textContent=label;const field=document.createElement('input');field.type='text';field.maxLength=180;field.placeholder='Optional small step';row.append(field);fields.append(row);}const note=document.createElement('p');note.className='small';note.textContent='These entries are not saved. Pick one small action when you are ready.';wrap.append(fields,note);
+ }parent.append(wrap);
+}
+// Original ambient chord tones, off by default. No recordings or copyrighted soundtrack.
+let audioContext=null,audioNodes=[];
+$('#audioBtn').onclick=async()=>{const button=$('#audioBtn');if(audioContext){const previous=audioContext;audioContext=null;for(const n of audioNodes){try{n.stop();}catch{}}audioNodes=[];await previous.close().catch(()=>{});button.textContent='Ambient sound: Off';button.setAttribute('aria-pressed','false');return;}
+ try{const Context=window.AudioContext||window.webkitAudioContext;if(!Context)throw new Error('Audio unsupported');audioContext=new Context();await audioContext.resume();const master=audioContext.createGain();master.gain.value=.025;master.connect(audioContext.destination);for(const f of [110,164.81,220]){const osc=audioContext.createOscillator();osc.type='sine';osc.frequency.value=f;osc.connect(master);osc.start();audioNodes.push(osc);}button.textContent='Ambient sound: On';button.setAttribute('aria-pressed','true');}catch{if(audioContext)audioContext.close().catch(()=>{});audioContext=null;button.textContent='Ambient sound unavailable';}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&audioContext)$('#audioBtn').click();});
+$('#resetView').disabled=true;renderWorldNavigation();initialize3D();
+
+</script>
+<script>
+document.getElementById("dashboardBtn").onclick = () => {
+    renderProgress();
+    document.getElementById("progressDialog").showModal();
+};
+</script>
+</body></html>
