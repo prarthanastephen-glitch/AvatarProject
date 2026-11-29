@@ -3,7 +3,7 @@ An interactive, AI-assisted 3D mental wellness experience inspired by Avatar: Th
 
 SHS Hacks 2026 | Team Kyoshi Koders
 
-Ananya Siri Dharna · Prarthana Stephen · Priya Bharadwaj · Sophie Valencia · Shriya Wankhede
+Prarthana Stephen · Ananya Siri Dharna · Shriya Wankhede · Sophie Valencia · Priya Bharadwaj
 
 Launch Elemental Balance
 Project Description
